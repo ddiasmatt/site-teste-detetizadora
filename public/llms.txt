@@ -1,0 +1,22 @@
+# Intensivo Claude Code
+
+> Imersão prática de 1 dia para montar 3 agentes Claude Code rodando no seu negócio. Evento ao vivo, sem aula teórica.
+
+## Contexto
+
+- Produto: Intensivo Claude Code (imersão paga de 1 dia)
+- Mentor: Mateus Dias
+- Backend: AI Society (mentoria pós-evento)
+- Entregável: 3 agentes Claude Code (atendimento, operação, conteúdo) funcionando
+
+## Oferta
+
+- Lote Meteórico: R$27 (exclusivo para grupo WhatsApp)
+- Lote 1: R$47
+- Lote 2: R$67
+- Lote 3: R$97
+- VIP: R$197 (gravação + bônus)
+
+## Página atual
+
+Squeeze page de captura para o grupo Meteórico. Acesso antecipado ao Lote 0.
