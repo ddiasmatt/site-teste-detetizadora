@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle, Loader2 } from 'lucide-react';
+import { CheckCircle, Loader2, AlertCircle } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { Input } from '../ui/Input';
 import { Textarea } from '../ui/Textarea';
@@ -36,14 +36,29 @@ export function CtaFinal() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormState('submitting');
 
-    // Simulacao de envio (sem backend real)
-    setTimeout(() => {
+    const payload = {
+      source: 'guardiao-landing',
+      timestamp: new Date().toISOString(),
+      page_url: typeof window !== 'undefined' ? window.location.href : '',
+      ...formData,
+    };
+
+    try {
+      const res = await fetch('https://ptsv3.com/wefawefawef', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setFormState('success');
-    }, 1200);
+    } catch (err) {
+      console.error('[guardiao] webhook error:', err);
+      setFormState('error');
+    }
   };
 
   return (
@@ -147,6 +162,18 @@ export function CtaFinal() {
                 noValidate
                 aria-label="Formulario de solicitacao de orcamento"
               >
+                {formState === 'error' && (
+                  <div
+                    className="flex items-start gap-3 p-3 mb-4 rounded-lg bg-red-50 border border-red-200"
+                    role="alert"
+                  >
+                    <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" aria-hidden="true" />
+                    <p className="text-sm text-red-700">
+                      Nao foi possivel enviar agora. Tente novamente ou fale
+                      direto no WhatsApp.
+                    </p>
+                  </div>
+                )}
                 <div className="flex flex-col gap-4">
                   <div>
                     <label
